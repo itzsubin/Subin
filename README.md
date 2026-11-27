@@ -11,13 +11,26 @@ A modern, responsive, and interactive personal portfolio website built with Reac
 - **Dynamic Theme System**: 
   - Seamless Dark/Light mode toggle with persistent local storage preference.
   - Custom **Floating Particles** animation active in Dark Mode for visual depth.
-- **Responsive Design**: Fully optimized layout for mobile, tablet, and desktop devices.
+- **Responsive Design**: Layouts adapt to mobile, tablet, and desktop screens.
+- **Projects**: StudyPal, Allerly, and Cognivisor (in development). Project descriptions and technologies are maintained in `src/portfolioData.js`.
+- **Optional Game Mode**: Explore the existing portfolio with a pixel astronaut, floating platforms, and collectible stars. The normal scrolling portfolio remains the default.
 - **Interactive UI**:
   - Smooth scrolling navigation.
   - Custom cursor implementation for enhanced interactivity.
   - Hover effects and transitions using CSS Modules and Tailwind utilities.
 - **Functional Contact Form**: Integrated with **Web3Forms** for real-time email delivery.
 - **Modern Tech Stack**: Built with React 19, Lucide Icons, and React Icons for a polished look.
+
+## Game Mode
+
+Use **Game Mode** in the navigation to turn the platformer on or off. The portfolio remains available while playing, including the resume, project links, and contact form.
+
+- Move with the left and right arrow keys or **A** and **D**; press **Space** to jump. On touch devices, use the on-screen controls.
+- Platforms follow the page layout, and stars are placed near the introduction, skills, projects, and contact section. The astronaut can walk along an invisible floor above the footer.
+- Use **Pause game** to pause and **Return to astronaut** to find the character after scrolling. Game keys are not captured while typing in the contact form.
+- With reduced motion enabled, Game Mode provides a static section-navigation alternative.
+
+The game is loaded only when enabled. Its code and styles are in `src/Game/`; the regular portfolio's shared project details, skills, and links are in `src/portfolioData.js`.
 
 ## Tech Stack
 
@@ -37,30 +50,22 @@ Follow these instructions to get a copy of the project up and running on your lo
 
 ### Prerequisites
 
-ensure you have the following installed:
-- Node.js (v14 or higher)
-- npm (Node Package Manager)
+Install Node.js and npm before starting.
 
 ### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/subin-portfolio.git
-   cd subin-portfolio
-   ```
-
-2. **Install dependencies**
+1. **Open the project directory and install dependencies**
    ```bash
    npm install
    ```
 
-3. **Environment Setup**
+2. **Environment Setup**
    Create a `.env` file in the root directory to configure the contact form. You'll need an access key from Web3Forms.
    ```env
    REACT_APP_WEB3FORMS_ACCESS_KEY=your_access_key_here
    ```
 
-4. **Start the development server**
+3. **Start the development server**
    ```bash
    npm start
    ```
@@ -74,6 +79,7 @@ src/
 │   ├── Cursor/        # Custom interactive cursor
 │   ├── Stars/         # Floating particles background effect
 │   └── Theme/         # ThemeContext and toggling logic
+├── Game/              # Platformer logic and styles
 ├── Sections/          # Main page sections
 │   ├── Navbar/        # Navigation bar
 │   ├── Media/         # Social media links sidebar
@@ -82,6 +88,7 @@ src/
 │   ├── Projects/      # Project portfolio grid
 │   └── Contact/       # Contact form logic and UI
 ├── assets/            # Static assets (images, icons, resumes)
+├── portfolioData.js   # Shared projects, skills, and links
 ├── App.jsx            # Main layout and section composition
 └── index.js           # App entry point
 ```
