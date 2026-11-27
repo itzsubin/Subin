@@ -73,25 +73,36 @@ Install Node.js and npm before starting.
 
 ## Project Structure
 
-```bash
-src/
-├── Common/            # Shared components and logic
-│   ├── Cursor/        # Custom interactive cursor
-│   ├── Stars/         # Floating particles background effect
-│   └── Theme/         # ThemeContext and toggling logic
-├── Game/              # Platformer logic and styles
-├── Sections/          # Main page sections
-│   ├── Navbar/        # Navigation bar
-│   ├── Media/         # Social media links sidebar
-│   ├── Subu/          # Hero/About Me section
-│   ├── Skills/        # Technical skills display
-│   ├── Projects/      # Project portfolio grid
-│   └── Contact/       # Contact form logic and UI
-├── assets/            # Static assets (images, icons, resumes)
-├── portfolioData.js   # Shared projects, skills, and links
-├── App.jsx            # Main layout and section composition
-└── index.js           # App entry point
+```text
+.
+├── public/                     # HTML entry point, favicon, and web manifest
+├── src/
+│   ├── Common/
+│   │   ├── Cursor/cursor.jsx   # Interactive cursor effect
+│   │   ├── Stars/              # Floating-particle component and styles
+│   │   └── Theme/              # Theme context and preference handling
+│   ├── Game/
+│   │   ├── PlatformGame.jsx    # Platformer, controls, physics, and collectibles
+│   │   └── PlatformGame.css    # Game-specific styles
+│   ├── Sections/
+│   │   ├── Navbar/             # Navigation and Game Mode toggle
+│   │   ├── Media/              # Social links
+│   │   ├── Subu/               # Introduction, resume, and theme toggle
+│   │   ├── Skills/             # Skills section
+│   │   ├── Projects/           # Project carousel and mobile cards
+│   │   └── Contact/            # Contact form
+│   ├── assets/                 # Images, icons, and resume
+│   ├── portfolioData.js        # Project content, skills, and links
+│   ├── App.jsx                 # Portfolio layout and lazy-loaded game
+│   ├── App.css                 # Global styles and theme tokens
+│   └── index.js                # React entry point
+├── package.json                # Dependencies and npm scripts
+├── package-lock.json           # Locked dependency versions
+├── tailwind.config.js          # Tailwind configuration
+└── README.md
 ```
+
+Each section keeps its component and CSS module together. The game and visual effects have their own folders; project content is maintained separately in `portfolioData.js`.
 
 ## Scripts
 
