@@ -1,10 +1,11 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import { links } from '../../portfolioData';
 import { useTheme } from '../../Common/Theme/ThemeContext';
 import styles from './NavbarStyles.module.css';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { FaXTwitter as Twitter } from 'react-icons/fa6';
 
-function Navbar() {
+function Navbar({ onLaunch }) {
   const [activeSection, setActiveSection] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme } = useTheme();
@@ -65,11 +66,8 @@ function Navbar() {
     
     if (targetElement) {
       
-      if (section === 'home' ) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (section === 'home') window.scrollTo({ top: 0, behavior: 'auto' });
+      else targetElement.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
   }, []);
 
@@ -78,10 +76,10 @@ function Navbar() {
       aria-label="Main navigation"
       className={`${styles.navbar} ${theme === 'dark' ? styles.dark : styles.light}`}
     >
-      <div className={styles.hamburger} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+      <button type="button" className={styles.hamburger} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen} aria-controls="main-nav-links" onClick={() => setIsMenuOpen(!isMenuOpen)}>
         {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
-      </div>
-      <ul className={`${styles.navLinks} ${isMenuOpen ? styles.menuOpen : ''}`}>
+      </button>
+      <ul id="main-nav-links" className={`${styles.navLinks} ${isMenuOpen ? styles.menuOpen : ''}`}>
         {sections.map((section) => (
           <li
             key={section}
@@ -95,14 +93,15 @@ function Navbar() {
             </a>
           </li>
         ))}
+        <li><a href="#explorer" onClick={(e) => { e.preventDefault(); setIsMenuOpen(false); onLaunch(e); }}>Explorer</a></li>
         <li className={styles.mobileSocials}>
-          <a href="https://x.com/ItzSubin" target="_blank" rel="noopener noreferrer">
+          <a href={links.twitter} target="_blank" rel="noopener noreferrer">
             <Twitter size={20} color={iconColor} />
           </a>
-          <a href="https://github.com/itzsubin" target="_blank" rel="noopener noreferrer">
+          <a href={links.github} target="_blank" rel="noopener noreferrer">
             <Github size={20} color={iconColor} />
           </a>
-          <a href="https://www.linkedin.com/in/subin-ghimire-856523255/" target="_blank" rel="noopener noreferrer">
+          <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
             <Linkedin size={20} color={iconColor} />
           </a>
         </li>

@@ -74,7 +74,7 @@
 /* Desktop hover effects only */
 @media (hover: hover) and (pointer: fine) {
   .sliderContainer:hover {
-    transform: scale(1.02);
+    transform: none;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
   }
 }
@@ -167,7 +167,7 @@
 
   .prevButton:hover,
   .nextButton:hover {
-    transform: translateY(-50%) scale(1.15);
+    transform: translateY(-50%) scale(1.03);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
   }
 }
@@ -190,7 +190,7 @@
   border-radius: 50%;
   cursor: pointer;
   border: none;
-  transition: all 0.3s ease;
+  transition: transform 160ms ease, opacity 160ms ease, background-color 160ms ease;
   background-color: rgba(0, 0, 0, 0.2);
   /* Touch optimization */
   touch-action: manipulation;
@@ -392,7 +392,7 @@
 
   .prevButton,
   .nextButton {
-    display: none;
+    display: flex;
   }
 
   .dotsContainer {
@@ -401,37 +401,6 @@
     bottom: auto;
     margin-top: 1rem;
     gap: 11px;
-  }
-}
-
-@media only screen and (min-device-width: 834px) and (max-device-width: 1210px) {
-
-  .sliderContainer {
-    height: 430px;
-    width: 720px;
-    left: -11px;
-  }
-
-  .dotsContainer {
-    top: auto;
-    bottom: -30px;
-  }
-}
-
-@media only screen and (max-width: 844px) and (orientation: landscape) {
-  .container {
-    padding: 4rem 3rem;
-  }
-
-  .sliderContainer {
-    height: 400px;
-    left: 1px;
-  }
-}
-
-@media only screen and (min-width: 834px) and (max-width: 1210px) and (orientation: landscape) {
-  .sliderContainer {
-    left: 35px;
   }
 }
 
@@ -566,3 +535,11 @@
 [data-theme='dark'] .githubInfo {
   color: #9ca3af;
 }
+.sliderWrapper { width: min(790px, 100%); }
+.sliderContainer { min-height: 510px; height: auto; }
+.slide { min-height: 440px; padding: 1rem 3rem; }
+.dot { position: relative; }
+.dot::before { content: ''; position: absolute; inset: -12px; }
+.prevButton:active, .nextButton:active { opacity: .75; }
+.githubInfo { min-width: 44px; min-height: 44px; justify-content: center; }
+@media (max-width: 768px) { .mobileCard { padding: 1.5rem 1rem; } .projectContent { overflow-wrap: anywhere; } }

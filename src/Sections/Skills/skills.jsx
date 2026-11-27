@@ -1,19 +1,12 @@
 import React from 'react';
+import { skills } from '../../portfolioData';
 import styles from './skillsStyles.module.css';
 import { Check } from 'lucide-react';
 import { useTheme } from '../../Common/Theme/ThemeContext';
 
 function Skills() {
   const { theme } = useTheme();
-  const technologies = [
-    "Python",
-    "Typescript",
-    "Javascript",
-    "React",
-    "C/C++",
-    "Dart",
-    "Flutter"
-  ];
+  const technologies = skills;
 
   return (
     <section id='skills' className={styles.container}>

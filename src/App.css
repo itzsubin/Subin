@@ -65,17 +65,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  transition:
-    background-color var(--transition-speed),
-    color var(--transition-speed),
-    border-color var(--transition-speed),
-    box-shadow var(--transition-speed);
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   overflow-y: scroll;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 6rem;
   /* The scrollbar gutter belongs to html, not body.
      Setting background here (with no transition) makes the
      gutter snap to the correct theme color instantly — no blink. */
@@ -96,7 +93,7 @@ body {
   min-height: 100vh;
   margin: 0 auto;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior: smooth;
+
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 
@@ -208,7 +205,7 @@ input:focus-visible,
 textarea:focus-visible,
 button:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--input-focus-border);
+  outline: 2px solid var(--btn-color);
   outline-offset: 2px;
 }
 
@@ -354,4 +351,10 @@ footer {
   background: var(--btn-color);
   border-radius: 10px;
   transition: none;
+}
+section[id] { scroll-margin-top: 6rem; }
+a:focus-visible { outline: 2px solid var(--btn-color); outline-offset: 3px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

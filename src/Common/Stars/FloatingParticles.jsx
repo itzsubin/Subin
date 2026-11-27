@@ -1,94 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import './FloatingParticles.css';
 
-const FloatingParticles = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
+const layers = [20, 20, 10].map((count, layer) => Array.from({ length: count }, (_, i) => ({
+  left: `${(i * 73.17 + layer * 19 + 11) % 100}%`, top: `${(i * 47.37 + layer * 29 + 7) % 100}%`,
+  width: `${1.5 + layer * 0.75}px`, height: `${1.5 + layer * 0.75}px`, opacity: 0.4 + layer * 0.3,
+  animation: `float ${8 + (i * 3 + layer) % 9}s ease-in-out infinite`, animationDelay: `${(i * .7) % 5}s`
+})));
+export default function FloatingParticles() {
+  const container = useRef(null);
   useEffect(() => {
-    let animationFrameId;
-
-    const handleMouseMove = (e) => {
-      // Calculate normalized mouse position (-1 to 1)
-      const x = (e.clientX / window.innerWidth) * 2 - 1;
-      const y = (e.clientY / window.innerHeight) * 2 - 1;
-
-      // Use requestAnimationFrame for smooth performance
-      cancelAnimationFrame(animationFrameId);
-      animationFrameId = requestAnimationFrame(() => {
-        setMousePosition({ x, y });
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame;
+    const move = e => { if (media.matches) return; const x = e.clientX / window.innerWidth * 2 - 1, y = e.clientY / window.innerHeight * 2 - 1; cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { container.current?.querySelectorAll('.parallax-layer').forEach((el, i) => { const distance = [8, 16, 24][i]; el.style.transform = `translate(${x * -distance}px, ${y * -distance}px)`; }); }); };
+    window.addEventListener('mousemove', move, { passive: true });
+    return () => { window.removeEventListener('mousemove', move); cancelAnimationFrame(frame); };
   }, []);
-
-  return (
-    <>
-      <div className="particles-container" aria-hidden="true">
-        {/* Layer 1 - Far (Slowest, smallest) */}
-        <div className="parallax-layer" style={{ transform: `translate(${mousePosition.x * -10}px, ${mousePosition.y * -10}px)` }}>
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={`far-${i}`}
-              className="particle"
-              style={{
-                width: '1.5px',
-                height: '1.5px',
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animation: `float ${8 + Math.random() * 10}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 5}s`,
-                opacity: 0.4
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Layer 2 - Mid */}
-        <div className="parallax-layer" style={{ transform: `translate(${mousePosition.x * -25}px, ${mousePosition.y * -25}px)` }}>
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={`mid-${i}`}
-              className="particle"
-              style={{
-                width: '2px',
-                height: '2px',
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animation: `float ${6 + Math.random() * 8}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 5}s`,
-                opacity: 0.7
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Layer 3 - Near (Fastest, largest) */}
-        <div className="parallax-layer" style={{ transform: `translate(${mousePosition.x * -50}px, ${mousePosition.y * -50}px)` }}>
-          {[...Array(10)].map((_, i) => (
-            <div
-              key={`near-${i}`}
-              className="particle"
-              style={{
-                width: '3px',
-                height: '3px',
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animation: `float ${4 + Math.random() * 6}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 5}s`,
-                boxShadow: '0 0 6px 1px rgba(255,255,255,0.4)',
-                opacity: 1
-              }}
-            />
-          ))}
-        </div>
-      </div>
-    </>
-  );
-};
-
-export default FloatingParticles;
+  return <div ref={container} className="particles-container" aria-hidden="true">{layers.map((stars, layer) => <div className="parallax-layer" key={layer}>{stars.map((style, i) => <div className="particle" key={i} style={style} />)}</div>)}</div>;
+}

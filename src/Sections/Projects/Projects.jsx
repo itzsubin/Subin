@@ -1,32 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { FaGithub, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import styles from './ProjectsStyles.module.css';
-import cover1 from '../../assets/Project Covers/cover1-opt.jpg';
-import cover2 from '../../assets/Project Covers/allerly-opt.jpg';
-
-const projects = [
-  {
-    title: "StudyPal",
-    status: "",
-    content: "An AI-powered learning platform that transforms study materials into interactive flashcards. Engineered an AI pipeline to auto-generate active recall cards, with an architecture designed to support SuperMemo-2 (SM-2) spaced repetition for optimized long-term memory retention.",
-    tech: ["AI/ML", "React", "TypeScript", "Tailwind CSS"],
-    githubLink: "https://github.com/itzsubin/StudyPal",
-    image: cover1,
-  },
-  {
-    title: "Allerly",
-    content: "A cross-platform mobile app that eliminates dining anxiety for people with severe food allergies. Combines real-time location data with AI-driven menu analysis to cross-reference personal allergy profiles against nearby restaurant menus, achieving <800ms latency for real-time safety flagging using optimized Gemini LLM prompts.",
-    tech: ["Dart", "Flutter", "Supabase", "Gemini LLM", "Geolocation"],
-    githubLink: "https://github.com/crobati/tab-12-allerly-CSCE3444",
-    image: cover2,
-  },
-];
+import { projects } from '../../portfolioData';
 
 function Projects() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = useRef(null);
   const touchStartRef = useRef(null);
   const dragOffsetRef = useRef(0);
+  const touchYRef = useRef(null);
+  const directionRef = useRef(null);
 
   const minSwipeDistance = 50;
 
@@ -44,6 +27,8 @@ function Projects() {
 
   const onTouchStart = (e) => {
     touchStartRef.current = e.targetTouches[0].clientX;
+    touchYRef.current = e.targetTouches[0].clientY;
+    directionRef.current = null;
     if (sliderRef.current) {
       sliderRef.current.style.transition = 'none';
     }
@@ -53,6 +38,9 @@ function Projects() {
     if (touchStartRef.current === null) return;
     const currentTouch = e.targetTouches[0].clientX;
     const diff = currentTouch - touchStartRef.current;
+    const vertical = e.targetTouches[0].clientY - touchYRef.current;
+    if (!directionRef.current && Math.max(Math.abs(diff), Math.abs(vertical)) > 8) directionRef.current = Math.abs(diff) > Math.abs(vertical) ? 'horizontal' : 'vertical';
+    if (directionRef.current !== 'horizontal') return;
     dragOffsetRef.current = diff;
 
     if (sliderRef.current) {

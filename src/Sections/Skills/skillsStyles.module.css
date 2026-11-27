@@ -137,13 +137,8 @@
   color: #e2e8f0;
   font-weight: 500;
   font-size: 1.15rem;
-  transition: transform 0.25s ease, color 0.25s ease;
 }
 
-.techItem:hover {
-  transform: translateX(6px);
-  color: #a78bfa;
-}
 
 /* ===== Glowing Check Icon ===== */
 .checkWrap {
@@ -163,10 +158,6 @@
   filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.5));
 }
 
-.techItem:hover .checkWrap {
-  background: rgba(16, 185, 129, 0.25);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
-}
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {

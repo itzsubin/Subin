@@ -5,11 +5,12 @@ import moon from '../../assets/icons/moon.svg';
 import Resume from '../../assets/resumes/Subin_Resume.pdf';
 import { useTheme } from '../../Common/Theme/ThemeContext';
 
-function Subu() {
+function Subu({ onLaunch }) {
   const { theme, toggleTheme } = useTheme();
   const themeIcon = theme === 'light' ? sun : moon;
 
   const handleMouseMove = (e) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
     const x = e.nativeEvent.offsetX;
     const y = e.nativeEvent.offsetY;
     const centerX = e.target.offsetWidth / 2;
@@ -49,12 +50,7 @@ function Subu() {
         />
       </div>
       <div className={styles.colormodecontainer}>
-        <img
-          src={themeIcon}
-          alt="color mode icon"
-          className={styles.colormode}
-          onClick={toggleTheme}
-        />
+        <button type="button" className={styles.themeButton} onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}><img src={themeIcon} alt="" className={styles.colormode} /></button>
       </div>
       <div
         className={styles.info}>
@@ -65,11 +61,10 @@ function Subu() {
         <p className={styles.description}>
           Driven by a passion for diving into the world of data science, where algorithms come to life to uncover insights and create meaningful visualizations.
         </p>
-        <a href={Resume} target="_blank" rel="noopener noreferrer">
-          <button>
-            Resume
-          </button>
-        </a>
+        <div className={styles.actions}>
+          <a className={styles.primaryAction} href={Resume} target="_blank" rel="noopener noreferrer">Resume</a>
+          <button className={styles.secondaryAction} type="button" onClick={onLaunch}>Launch Explorer</button>
+        </div>
 
       </div>
     </section>
