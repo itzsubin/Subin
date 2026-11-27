@@ -11,26 +11,13 @@ A modern, responsive, and interactive personal portfolio website built with Reac
 - **Dynamic Theme System**: 
   - Seamless Dark/Light mode toggle with persistent local storage preference.
   - Custom **Floating Particles** animation active in Dark Mode for visual depth.
-- **Responsive Design**: Layouts adapt to mobile, tablet, and desktop screens.
-- **Projects**: StudyPal, Allerly, and Cognivisor (in development). Project descriptions and technologies are maintained in `src/portfolioData.js`.
-- **Optional Game Mode**: Explore the existing portfolio with a pixel astronaut, floating platforms, and collectible stars. The normal scrolling portfolio remains the default.
+- **Responsive Design**: Fully optimized layout for mobile, tablet, and desktop devices.
 - **Interactive UI**:
   - Smooth scrolling navigation.
   - Custom cursor implementation for enhanced interactivity.
   - Hover effects and transitions using CSS Modules and Tailwind utilities.
 - **Functional Contact Form**: Integrated with **Web3Forms** for real-time email delivery.
 - **Modern Tech Stack**: Built with React 19, Lucide Icons, and React Icons for a polished look.
-
-## Game Mode
-
-Use **Game Mode** in the navigation to turn the platformer on or off. The portfolio remains available while playing, including the resume, project links, and contact form.
-
-- Move with the left and right arrow keys or **A** and **D**; press **Space** to jump. On touch devices, use the on-screen controls.
-- Platforms follow the page layout, and stars are placed near the introduction, skills, projects, and contact section. The astronaut can walk along an invisible floor above the footer.
-- Use **Pause game** to pause and **Return to astronaut** to find the character after scrolling. Game keys are not captured while typing in the contact form.
-- With reduced motion enabled, Game Mode provides a static section-navigation alternative.
-
-The game is loaded only when enabled. Its code and styles are in `src/Game/`; the regular portfolio's shared project details, skills, and links are in `src/portfolioData.js`.
 
 ## Tech Stack
 
@@ -50,22 +37,30 @@ Follow these instructions to get a copy of the project up and running on your lo
 
 ### Prerequisites
 
-Install Node.js and npm before starting.
+ensure you have the following installed:
+- Node.js (v14 or higher)
+- npm (Node Package Manager)
 
 ### Installation
 
-1. **Open the project directory and install dependencies**
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/subin-portfolio.git
+   cd subin-portfolio
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. **Environment Setup**
+3. **Environment Setup**
    Create a `.env` file in the root directory to configure the contact form. You'll need an access key from Web3Forms.
    ```env
    REACT_APP_WEB3FORMS_ACCESS_KEY=your_access_key_here
    ```
 
-3. **Start the development server**
+4. **Start the development server**
    ```bash
    npm start
    ```
@@ -75,34 +70,64 @@ Install Node.js and npm before starting.
 
 ```text
 .
-├── public/                     # HTML entry point, favicon, and web manifest
+├── public/                     # Static assets and HTML template
+│   ├── favicon.ico             # Site favicon
+│   ├── index.html              # HTML entry point
+│   ├── manifest.json           # Web app manifest
+│   └── robots.txt              # Search engine directives
 ├── src/
-│   ├── Common/
-│   │   ├── Cursor/cursor.jsx   # Interactive cursor effect
-│   │   ├── Stars/              # Floating-particle component and styles
-│   │   └── Theme/              # Theme context and preference handling
-│   ├── Game/
-│   │   ├── PlatformGame.jsx    # Platformer, controls, physics, and collectibles
-│   │   └── PlatformGame.css    # Game-specific styles
-│   ├── Sections/
-│   │   ├── Navbar/             # Navigation and Game Mode toggle
-│   │   ├── Media/              # Social links
-│   │   ├── Subu/               # Introduction, resume, and theme toggle
-│   │   ├── Skills/             # Skills section
-│   │   ├── Projects/           # Project carousel and mobile cards
-│   │   └── Contact/            # Contact form
-│   ├── assets/                 # Images, icons, and resume
-│   ├── portfolioData.js        # Project content, skills, and links
-│   ├── App.jsx                 # Portfolio layout and lazy-loaded game
+│   ├── assets/                 # Media and static graphics
+│   │   ├── Project Covers/     # Project screenshots and previews
+│   │   ├── icons/              # Theme toggle icons (sun, moon)
+│   │   ├── images/             # Profile pictures
+│   │   ├── resumes/            # Resume PDF file
+│   │   ├── social-icons/       # Social media icon assets
+│   │   └── *.png               # Technology & skill icons
+│   ├── Common/                 # Reusable cross-cutting UI components
+│   │   ├── Cursor/
+│   │   │   └── cursor.jsx      # Custom interactive cursor effect
+│   │   ├── Stars/
+│   │   │   ├── FloatingParticles.css
+│   │   │   └── FloatingParticles.jsx  # Floating particle effect for dark mode
+│   │   └── Theme/
+│   │       └── ThemeContext.jsx# Dark/light theme context provider and hook
+│   ├── Game/                   # Standalone retro platformer mini-game
+│   │   ├── PlatformGame.css    # Game controls, HUD, and canvas styles
+│   │   └── PlatformGame.jsx    # Game engine, player physics, controls, and stars
+│   ├── Sections/               # Modular page sections
+│   │   ├── Contact/            # Contact form section
+│   │   │   ├── contact.jsx
+│   │   │   ├── contactStyles.module.css
+│   │   │   └── index.js
+│   │   ├── Media/              # Social media sidebar links
+│   │   │   ├── media.jsx
+│   │   │   ├── mediaStyles.module.css
+│   │   │   └── index.js
+│   │   ├── Navbar/             # Header navigation and Game Mode toggle
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── NavbarStyles.module.css
+│   │   │   └── index.js
+│   │   ├── Projects/           # Projects showcase and carousel
+│   │   │   ├── Projects.jsx
+│   │   │   ├── ProjectsStyles.module.css
+│   │   │   └── index.js
+│   │   ├── Skills/             # Technical skills and tech stack display
+│   │   │   ├── skills.jsx
+│   │   │   ├── skillsStyles.module.css
+│   │   │   └── index.js
+│   │   └── Subu/               # Hero introduction and resume button
+│   │       ├── Subu.jsx
+│   │       ├── subuStyles.module.css
+│   │       └── index.js
 │   ├── App.css                 # Global styles and theme tokens
-│   └── index.js                # React entry point
+│   ├── App.jsx                 # Portfolio layout and lazy-loaded game
+│   ├── index.js                # React entry point
+│   └── portfolioData.js        # Project content, skills, and links
 ├── package.json                # Dependencies and npm scripts
 ├── package-lock.json           # Locked dependency versions
 ├── tailwind.config.js          # Tailwind configuration
 └── README.md
 ```
-
-Each section keeps its component and CSS module together. The game and visual effects have their own folders; project content is maintained separately in `portfolioData.js`.
 
 ## Scripts
 
