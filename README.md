@@ -70,62 +70,28 @@ ensure you have the following installed:
 
 ```text
 .
-├── public/                     # Static assets and HTML template
-│   ├── favicon.ico             # Site favicon
-│   ├── index.html              # HTML entry point
-│   ├── manifest.json           # Web app manifest
-│   └── robots.txt              # Search engine directives
+├── public/                 # HTML entry point, favicon, and web manifest
 ├── src/
-│   ├── assets/                 # Media and static graphics
-│   │   ├── Project Covers/     # Project screenshots and previews
-│   │   ├── icons/              # Theme toggle icons (sun, moon)
-│   │   ├── images/             # Profile pictures
-│   │   ├── resumes/            # Resume PDF file
-│   │   ├── social-icons/       # Social media icon assets
-│   │   └── *.png               # Technology & skill icons
-│   ├── Common/                 # Reusable cross-cutting UI components
-│   │   ├── Cursor/
-│   │   │   └── cursor.jsx      # Custom interactive cursor effect
-│   │   ├── Stars/
-│   │   │   ├── FloatingParticles.css
-│   │   │   └── FloatingParticles.jsx  # Floating particle effect for dark mode
-│   │   └── Theme/
-│   │       └── ThemeContext.jsx# Dark/light theme context provider and hook
-│   ├── Game/                   # Standalone retro platformer mini-game
-│   │   ├── PlatformGame.css    # Game controls, HUD, and canvas styles
-│   │   └── PlatformGame.jsx    # Game engine, player physics, controls, and stars
-│   ├── Sections/               # Modular page sections
-│   │   ├── Contact/            # Contact form section
-│   │   │   ├── contact.jsx
-│   │   │   ├── contactStyles.module.css
-│   │   │   └── index.js
-│   │   ├── Media/              # Social media sidebar links
-│   │   │   ├── media.jsx
-│   │   │   ├── mediaStyles.module.css
-│   │   │   └── index.js
-│   │   ├── Navbar/             # Header navigation and Game Mode toggle
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── NavbarStyles.module.css
-│   │   │   └── index.js
-│   │   ├── Projects/           # Projects showcase and carousel
-│   │   │   ├── Projects.jsx
-│   │   │   ├── ProjectsStyles.module.css
-│   │   │   └── index.js
-│   │   ├── Skills/             # Technical skills and tech stack display
-│   │   │   ├── skills.jsx
-│   │   │   ├── skillsStyles.module.css
-│   │   │   └── index.js
-│   │   └── Subu/               # Hero introduction and resume button
-│   │       ├── Subu.jsx
-│   │       ├── subuStyles.module.css
-│   │       └── index.js
-│   ├── App.css                 # Global styles and theme tokens
-│   ├── App.jsx                 # Portfolio layout and lazy-loaded game
-│   ├── index.js                # React entry point
-│   └── portfolioData.js        # Project content, skills, and links
-├── package.json                # Dependencies and npm scripts
-├── package-lock.json           # Locked dependency versions
-├── tailwind.config.js          # Tailwind configuration
+│   ├── assets/             # Images, icons, project covers, and resume
+│   ├── Common/             # Shared reusable components
+│   │   ├── Cursor/         # Custom interactive cursor
+│   │   ├── Stars/          # Floating particles canvas effect
+│   │   └── Theme/          # Theme context and preference handling
+│   ├── Game/               # Interactive platformer game and styles
+│   ├── Sections/           # Main page sections
+│   │   ├── Navbar/         # Header navigation and Game Mode toggle
+│   │   ├── Media/          # Social media links sidebar
+│   │   ├── Subu/           # Hero/about introduction and resume
+│   │   ├── Skills/         # Technical skills display
+│   │   ├── Projects/       # Project showcase and carousel
+│   │   └── Contact/        # Contact form with Web3Forms integration
+│   ├── App.css             # Global styles and theme tokens
+│   ├── App.jsx             # Main layout and section composition
+│   ├── index.js            # React entry point
+│   └── portfolioData.js    # Project content, skills, and links data
+├── package.json            # Dependencies and npm scripts
+├── package-lock.json       # Locked dependency versions
+├── tailwind.config.js      # Tailwind configuration
 └── README.md
 ```
 
