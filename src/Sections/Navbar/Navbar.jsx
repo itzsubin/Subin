@@ -5,7 +5,7 @@ import styles from './NavbarStyles.module.css';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { FaXTwitter as Twitter } from 'react-icons/fa6';
 
-function Navbar({ onLaunch }) {
+function Navbar({ gameEnabled, onToggleGame }) {
   const [activeSection, setActiveSection] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme } = useTheme();
@@ -93,7 +93,7 @@ function Navbar({ onLaunch }) {
             </a>
           </li>
         ))}
-        <li><a href="#explorer" onClick={(e) => { e.preventDefault(); setIsMenuOpen(false); onLaunch(e); }}>Explorer</a></li>
+        <li><button type="button" className={styles.gameToggle} aria-pressed={gameEnabled} onClick={() => { setIsMenuOpen(false); onToggleGame(); }}>Game Mode {gameEnabled ? "On" : "Off"}</button></li>
         <li className={styles.mobileSocials}>
           <a href={links.twitter} target="_blank" rel="noopener noreferrer">
             <Twitter size={20} color={iconColor} />

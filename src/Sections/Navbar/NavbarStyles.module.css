@@ -7,3 +7,6 @@
 .mobileSocials{display:none}
 @media (hover:hover) and (pointer:fine){.navLinks a:hover,.hamburger:hover{background:rgba(139,92,246,.12)}}
 @media(max-width:900px){.hamburger{display:flex}.navLinks{display:none;position:absolute;top:calc(100% + 8px);left:0;flex-direction:column;align-items:stretch;gap:0;width:min(280px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;padding:8px;border:1px solid rgba(100,100,130,.2);border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 12px 30px #0002}.dark .navLinks{background:#111125}.navLinks.menuOpen{display:flex}.mobileSocials{display:flex;justify-content:space-around;border-top:1px solid rgba(139,92,246,.2);margin-top:6px;padding-top:6px}.mobileSocials a{justify-content:center}}
+
+.gameToggle{min-height:44px;padding:8px 12px;border:1px solid rgba(139,92,246,.45);border-radius:9px;background:transparent;color:inherit;font:600 .8rem 'Roboto Mono',monospace;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease}.gameToggle[aria-pressed="true"]{background:rgba(139,92,246,.18)}.gameToggle:active{background:rgba(139,92,246,.3)}
+@media (hover:hover) and (pointer:fine){.gameToggle:hover{background:rgba(139,92,246,.14)}}

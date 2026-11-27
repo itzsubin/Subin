@@ -1,5 +1,5 @@
 import './App.css';
-import { lazy, Suspense, useState, useRef } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import Navbar from './Sections/Navbar';
 import Media from './Sections/Media';
 import Subu from './Sections/Subu';
@@ -9,21 +9,19 @@ import Contact from './Sections/Contact';
 import FloatingParticles from './Common/Stars/FloatingParticles';
 import { useTheme } from './Common/Theme/ThemeContext';
 
-const Explorer = lazy(() => import('./Explorer/Explorer'));
+const PlatformGame = lazy(() => import('./Game/PlatformGame')); 
 function App() {
   const { theme } = useTheme();
-  const [exploring, setExploring] = useState(false);
-  const launchRef = useRef(null);
-  const launch = (event) => { launchRef.current = event.currentTarget; setExploring(true); };
-  const close = (contact = false) => { setExploring(false); requestAnimationFrame(() => { if (contact) document.getElementById('contact')?.scrollIntoView(); else launchRef.current?.focus({ preventScroll: true }); }); };
+  const [gameEnabled, setGameEnabled] = useState(false);
+  const toggleGame = () => { const scrollY = window.scrollY; setGameEnabled(value => !value); requestAnimationFrame(() => window.scrollTo({ top: scrollY, behavior: 'instant' })); };
 
   return (
       <>
         {theme === 'dark' && <FloatingParticles />}
-        <div style={{ zIndex: 1, position: 'relative' }}>
-          <Navbar onLaunch={launch} />
+        <div className={gameEnabled ? "portfolio-page game-enabled" : "portfolio-page"}>
+          <Navbar gameEnabled={gameEnabled} onToggleGame={toggleGame} />
           <Media />
-          <Subu onLaunch={launch} />
+          <Subu />
           <Skills />
           <Projects />
           <Contact />
@@ -31,7 +29,7 @@ function App() {
             © Subin
           </footer>
         </div>
-        {exploring && <Suspense fallback={<div role="status">Loading explorer…</div>}><Explorer onClose={close} /></Suspense>}
+        {gameEnabled && <Suspense fallback={null}><PlatformGame onDisable={toggleGame} /></Suspense>}
       </>
   );
 }

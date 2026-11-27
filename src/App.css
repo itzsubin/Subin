@@ -358,3 +358,9 @@ a:focus-visible { outline: 2px solid var(--btn-color); outline-offset: 3px; bord
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+.portfolio-page { position: relative; z-index: 1; }
+.portfolio-page.game-enabled { padding-right: 138px; }
+@media (max-width: 700px) { .portfolio-page.game-enabled { padding-right: 92px; } .game-enabled #subu { padding-inline: .25rem; } .game-enabled #subu img { max-width: 100%; } .game-enabled #skills, .game-enabled #projects, .game-enabled #contact { padding-inline: .25rem; } }
+
+@media (prefers-reduced-motion: reduce) { .portfolio-page.game-enabled { padding-right: 0; } }

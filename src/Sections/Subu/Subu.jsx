@@ -5,7 +5,7 @@ import moon from '../../assets/icons/moon.svg';
 import Resume from '../../assets/resumes/Subin_Resume.pdf';
 import { useTheme } from '../../Common/Theme/ThemeContext';
 
-function Subu({ onLaunch }) {
+function Subu() {
   const { theme, toggleTheme } = useTheme();
   const themeIcon = theme === 'light' ? sun : moon;
 
@@ -63,7 +63,6 @@ function Subu({ onLaunch }) {
         </p>
         <div className={styles.actions}>
           <a className={styles.primaryAction} href={Resume} target="_blank" rel="noopener noreferrer">Resume</a>
-          <button className={styles.secondaryAction} type="button" onClick={onLaunch}>Launch Explorer</button>
         </div>
 
       </div>
